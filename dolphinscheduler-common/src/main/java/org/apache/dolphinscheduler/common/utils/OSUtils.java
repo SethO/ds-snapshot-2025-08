@@ -305,7 +305,7 @@ public class OSUtils {
      * @return result of sudo execute command
      */
     public static String getSudoCmd(String tenantCode, String command) {
-        if (!isSudoEnable() || StringUtils.isEmpty(tenantCode)) {
+        if (StringUtils.isEmpty(tenantCode)) {
             return command;
         }
         return String.format("sudo -u %s -i %s", tenantCode, command);

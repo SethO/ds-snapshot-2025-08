@@ -51,10 +51,8 @@
             (select datasource_id
             from t_ds_relation_datasource_user
             where user_id=#{userId}
-            union select id as datasource_id
-            from t_ds_datasource
-            where user_id=#{userId}
             )
+            or d.user_id=#{userId}
         </if>
         <if test="name != null and name != ''">
             and name like concat ('%', #{name}, '%')

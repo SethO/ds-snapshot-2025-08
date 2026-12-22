@@ -40,7 +40,7 @@ const tenementManage = defineComponent({
       getTableData({
         pageSize: variables.pageSize,
         pageNo: variables.page,
-        searchVal: variables.searchVal
+        searchValue: variables.searchVal
       })
     }
 

@@ -88,7 +88,7 @@ public final class MailSender {
 
         receivers = Arrays.asList(receiversConfig.split(","));
 
-        String receiverCcsConfig = config.get(MailParamsConstants.NAME_PLUGIN_DEFAULT_EMAIL_RECEIVERCCS);
+        String receiverCcsConfig = config.get(MailParamsConstants.NAME_PLUGIN_DEFAULT_EMAIL_RECEIVERS);
 
         receiverCcs = new ArrayList<>();
         if (receiverCcsConfig != null && !"".equals(receiverCcsConfig)) {

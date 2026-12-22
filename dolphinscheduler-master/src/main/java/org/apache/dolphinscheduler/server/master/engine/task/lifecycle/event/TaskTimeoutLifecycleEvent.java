@@ -50,7 +50,7 @@ public class TaskTimeoutLifecycleEvent extends AbstractTaskLifecycleEvent {
         checkState(timeout >= 0, "The task timeout: %s must >=0 minutes", timeout);
 
         long delayTime = System.currentTimeMillis() - taskInstance.getSubmitTime().getTime()
-                + TimeUnit.MINUTES.toMillis(timeout);
+                + TimeUnit.SECONDS.toMillis(timeout);
         return new TaskTimeoutLifecycleEvent(taskExecutionRunnable, delayTime);
     }
 

@@ -308,7 +308,7 @@ public class EnvironmentServiceImpl extends BaseServiceImpl implements Environme
         }
 
         Long relatedTaskNumber = taskDefinitionMapper
-                .selectCount(new QueryWrapper<TaskDefinition>().lambda().eq(TaskDefinition::getEnvironmentCode, code));
+                .selectCount(new QueryWrapper<TaskDefinition>().lambda().eq(TaskDefinition::getCode, code));
 
         if (relatedTaskNumber > 0) {
             log.warn("Delete environment failed because {} tasks is using it, environmentCode:{}.",

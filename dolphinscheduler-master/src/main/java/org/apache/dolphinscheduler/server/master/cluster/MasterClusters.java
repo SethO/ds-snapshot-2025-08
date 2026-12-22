@@ -24,10 +24,10 @@ import org.apache.dolphinscheduler.common.utils.JSONUtils;
 import org.apache.commons.collections4.list.UnmodifiableList;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
 
@@ -41,7 +41,7 @@ public class MasterClusters extends AbstractClusterSubscribeListener<MasterServe
     /**
      * Master address -> MasterServer
      **/
-    private final Map<String, MasterServerMetadata> masterServerMap = new ConcurrentHashMap<>();
+    private final Map<String, MasterServerMetadata> masterServerMap = new HashMap<>();
 
     private final List<IClustersChangeListener<MasterServerMetadata>> masterClusterChangeListeners =
             new CopyOnWriteArrayList<>();

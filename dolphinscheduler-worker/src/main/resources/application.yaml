@@ -62,7 +62,7 @@ worker:
   task-execute-threads-full-policy: REJECT
   physical-task-config:
     # The number of threads in the Physical task engine that used to execute tasks
-    task-executor-thread-size: 100
+    task-executor-thread-count: 100
   tenant-config:
     # tenant corresponds to the user of the system, which is used by the worker to submit the job. If system does not have this user, it will be automatically created after the parameter worker.tenant.auto.create is true.
     auto-create-tenant-enabled: true

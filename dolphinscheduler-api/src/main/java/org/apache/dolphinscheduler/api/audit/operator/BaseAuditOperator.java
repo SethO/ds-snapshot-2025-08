@@ -107,7 +107,7 @@ public abstract class BaseAuditOperator implements AuditOperator {
         try {
             long objectId = Long.parseLong(value.toString());
             auditLogList.get(0).setModelId(objectId);
-        } catch (NumberFormatException e) {
+        } catch (ClassCastException e) {
             log.error("value is not long, value: {}", value);
         }
 

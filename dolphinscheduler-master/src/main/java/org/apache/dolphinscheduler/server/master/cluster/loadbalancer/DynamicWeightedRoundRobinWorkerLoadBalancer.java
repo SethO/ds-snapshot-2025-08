@@ -69,7 +69,7 @@ public class DynamicWeightedRoundRobinWorkerLoadBalancer implements IWorkerLoadB
 
             private double calculateWeight(WorkerServerMetadata server) {
                 return 100 - (dynamicWeightConfigProperties.getCpuUsageWeight() * server.getCpuUsage()
-                        + dynamicWeightConfigProperties.getMemoryUsageWeight() * server.getMemoryUsage()
+                        + dynamicWeightConfigProperties.getMemoryUsageWeight() * server.getCpuUsage()
                         + dynamicWeightConfigProperties.getTaskThreadPoolUsageWeight()
                                 * server.getTaskThreadPoolUsage())
                         / 3;

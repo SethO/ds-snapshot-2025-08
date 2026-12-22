@@ -124,8 +124,9 @@ public abstract class AbstractDataSourceProcessor implements DataSourceProcessor
 
     @Override
     public boolean checkDataSourceConnectivity(ConnectionParam connectionParam) {
-        try (Connection connection = getConnection(connectionParam)) {
-            return true;
+        try {
+            Connection connection = getConnection(connectionParam);
+            return connection != null;
         } catch (Exception e) {
             log.error("Check datasource connectivity for: {} error", getDbType().name(), e);
             return false;
